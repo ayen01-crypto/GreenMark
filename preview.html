@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenMark — Carbon Credit App Preview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0D1F16;
+    --bg-card: #132A1C;
+    --bg-surface: #1C3825;
+    --primary: #1A5C38;
+    --primary-light: #2D8653;
+    --accent: #7EC8A4;
+    --gold: #C8A96E;
+    --text: #E8F5EE;
+    --text-sec: #8FB89D;
+    --text-muted: #4A6B55;
+    --border: #1E3D28;
+    --success: #4CAF7D;
+    --error: #E85C4A;
+    --warning: #E8B84B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Background particles ── */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .particle {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.4;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(100vh) rotate(0deg); opacity: 0.4; }
+    to { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 1300px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+  }
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--primary-light);
+    border-radius: 16px;
+    padding: 12px 24px;
+  }
+  .logo-g {
+    width: 40px; height: 40px;
+    background: var(--primary);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--accent);
+    border: 1px solid var(--primary-light);
+  }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--text-sec);
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+  .badge {
+    background: var(--primary) + '40';
+    background-color: rgba(26, 92, 56, 0.3);
+    border: 1px solid rgba(45, 134, 83, 0.5);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ── Phone mockup ── */
+  .phone-showcase {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 0 auto 80px;
+    flex-wrap: wrap;
+  }
+  .phone {
+    width: 280px;
+    background: #0A1A11;
+    border-radius: 44px;
+    border: 2px solid rgba(126, 200, 164, 0.15);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 60px rgba(26, 92, 56, 0.15);
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    transform-origin: center bottom;
+  }
+  .phone:nth-child(1) { transform: rotate(-4deg) translateY(20px); }
+  .phone:nth-child(2) { transform: rotate(0deg) translateY(0px); z-index: 2; }
+  .phone:nth-child(3) { transform: rotate(4deg) translateY(20px); }
+
+  .phone-notch {
+    width: 120px; height: 30px;
+    background: #0A1A11;
+    border-radius: 0 0 20px 20px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+  .phone-screen { padding: 0 16px 16px; min-height: 520px; }
+
+  /* ── Screen: Home ── */
+  .screen-home .wallet-card {
+    background: var(--primary);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(126, 200, 164, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .wallet-label { font-size: 10px; font-weight: 700; color: rgba(126, 200, 164, 0.7); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .wallet-balance { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: #fff; }
+  .wallet-addr { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(126, 200, 164, 0.5); margin-top: 4px; }
+  .wallet-stats { display: flex; justify-content: space-around; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .wallet-stat { text-align: center; }
+  .wallet-stat-val { font-size: 18px; font-weight: 800; color: var(--accent); }
+  .wallet-stat-label { font-size: 9px; color: rgba(126, 200, 164, 0.6); }
+
+  .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .qa-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 4px;
+    text-align: center;
+  }
+  .qa-emoji { font-size: 20px; margin-bottom: 4px; }
+  .qa-label { font-size: 8px; font-weight: 700; color: var(--accent); }
+
+  .section-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; font-family: 'Playfair Display', serif; }
+
+  .project-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+  .project-mini-img {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .project-mini-name { font-size: 11px; font-weight: 700; color: var(--text); }
+  .project-mini-loc { font-size: 9px; color: var(--text-muted); }
+  .project-mini-price { font-size: 13px; font-weight: 800; color: var(--accent); font-family: 'Playfair Display', serif; }
+
+  /* ── Screen: Market ── */
+  .market-header { margin-bottom: 12px; }
+  .market-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--text); }
+  .search-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .filter-chips { display: flex; gap: 6px; overflow: hidden; margin-bottom: 12px; }
+  .chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-sec);
+    white-space: nowrap;
+  }
+  .chip.active { background: var(--primary); border-color: var(--primary-light); color: var(--text); }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .pc-header { display: flex; gap: 10px; margin-bottom: 8px; }
+  .pc-img { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+  .pc-meta { flex: 1; }
+  .pc-name { font-size: 11px; font-weight: 700; color: var(--text); line-height: 1.3; }
+  .pc-loc { font-size: 9px; color: var(--text-muted); margin-top: 2px; }
+  .pc-stars { font-size: 10px; color: var(--gold); margin-top: 4px; }
+  .pc-footer { display: flex; justify-content: space-between; align-items: center; }
+  .pc-price { font-size: 16px; font-weight: 800; color: var(--accent); font-family: 'Playfair Display', serif; }
+  .pc-method { font-size: 9px; color: var(--accent); background: rgba(126, 200, 164, 0.1); border: 1px solid rgba(126, 200, 164, 0.3); padding: 2px 6px; border-radius: 4px; }
+
+  /* ── Screen: Portfolio ── */
+  .port-tabs { display: flex; background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 12px; }
+  .port-tab { flex: 1; padding: 8px; text-align: center; font-size: 10px; font-weight: 600; color: var(--text-muted); }
+  .port-tab.active { background: var(--primary); color: var(--text); }
+
+  .holding-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .hc-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .hc-name { font-size: 11px; font-weight: 700; color: var(--text); }
+  .hc-token { font-size: 8px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+  .hc-tonnes { font-size: 20px; font-weight: 900; color: var(--accent); font-family: 'Playfair Display', serif; }
+  .hc-value { text-align: right; }
+  .hc-usd { font-size: 13px; font-weight: 700; color: var(--text); }
+  .hc-gain { font-size: 10px; color: var(--success); font-weight: 600; }
+  .hc-btns { display: flex; gap: 8px; }
+  .btn-retire { flex: 1; background: rgba(200, 169, 110, 0.2); border: 1px solid rgba(200, 169, 110, 0.5); border-radius: 8px; padding: 6px; text-align: center; font-size: 10px; font-weight: 700; color: var(--gold); }
+  .btn-trade { flex: 1; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px; text-align: center; font-size: 10px; font-weight: 600; color: var(--text-sec); }
+
+  /* ── Tab bar ── */
+  .tab-bar {
+    display: flex;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: 8px 4px 16px;
+  }
+  .tab-item { flex: 1; text-align: center; }
+  .tab-emoji { font-size: 18px; margin-bottom: 2px; }
+  .tab-label { font-size: 8px; font-weight: 600; color: var(--text-muted); }
+  .tab-item.active .tab-label { color: var(--accent); }
+  .tab-item.active .tab-bg { background: rgba(45, 134, 83, 0.3); border-radius: 12px; padding: 4px 8px; display: inline-block; }
+
+  /* ── Features section ── */
+  .section { padding: 60px 0; }
+  .section-heading {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .section-sub { text-align: center; color: var(--text-sec); font-size: 16px; margin-bottom: 48px; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(26, 92, 56, 0.2);
+    border-color: var(--primary-light);
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(45, 134, 83, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+  }
+  .feature-emoji { font-size: 40px; margin-bottom: 16px; display: block; }
+  .feature-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .feature-desc { color: var(--text-sec); font-size: 14px; line-height: 1.6; }
+
+  /* ── Smart contract section ── */
+  .contract-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .contract-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    border-left: 3px solid var(--accent);
+    transition: border-color 0.2s;
+  }
+  .contract-card:hover { border-left-color: var(--gold); }
+  .contract-name { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .contract-desc { color: var(--text-sec); font-size: 13px; line-height: 1.5; }
+
+  /* ── Metrics ── */
+  .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+  .metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .metric-card:hover { transform: scale(1.03); }
+  .metric-val { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--accent); }
+  .metric-label { color: var(--text-sec); font-size: 13px; margin-top: 6px; }
+
+  /* ── CTA section ── */
+  .cta-section {
+    text-align: center;
+    padding: 80px 24px;
+    background: linear-gradient(135deg, rgba(26, 92, 56, 0.3) 0%, transparent 100%);
+    border-radius: 32px;
+    border: 1px solid var(--border);
+    margin: 40px 0 80px;
+  }
+  .cta-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 48px); font-weight: 900; margin-bottom: 16px; }
+  .cta-sub { color: var(--text-sec); font-size: 16px; margin-bottom: 32px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #0D1F16;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 16px 40px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200, 169, 110, 0.3); }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  footer span { color: var(--accent); font-weight: 700; }
+
+  /* ── Animations ── */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate { animation: fadeSlideIn 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.2s; opacity: 0; }
+  .delay-3 { animation-delay: 0.3s; opacity: 0; }
+  .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+  /* ── Pulse ── */
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .live-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="logo-mark animate">
+    <div class="logo-g">G</div>
+    <span class="logo-text">GreenMark</span>
+  </div>
+  
+  <h1 class="hero-title animate delay-1">
+    Carbon Markets.<br>Reimagined.
+  </h1>
+  <p class="hero-sub animate delay-2">
+    Tokenized carbon credits on Stellar. Every tonne verified, every retirement permanent, every offset provably real.
+  </p>
+  
+  <div class="hero-badges animate delay-3">
+    <span class="badge">🌍 Stellar Blockchain</span>
+    <span class="badge">⛓️ Soroban Smart Contracts</span>
+    <span class="badge">✅ Verra & Gold Standard</span>
+    <span class="badge">📱 iOS & Android</span>
+    <span class="badge"><span class="live-dot"></span>Live on Mainnet</span>
+  </div>
+
+  <!-- Phone mockups -->
+  <div class="phone-showcase">
+    
+    <!-- Phone 1: Home screen -->
+    <div class="phone animate delay-2">
+      <div class="phone-notch"></div>
+      <div class="phone-screen screen-home">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0 12px;">
+          <div>
+            <div style="color:var(--text-muted);font-size:10px;">Good morning,</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--text);">Alex 🌿</div>
+          </div>
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--bg-surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;">🔔</div>
+        </div>
+        
+        <div class="wallet-card">
+          <div class="wallet-label">Wallet Balance</div>
+          <div class="wallet-balance">$1,847.50</div>
+          <div class="wallet-addr">GDQP2...K7XZ</div>
+          <div class="wallet-stats">
+            <div class="wallet-stat"><div class="wallet-stat-val">18</div><div class="wallet-stat-label">Held</div></div>
+            <div class="wallet-stat"><div class="wallet-stat-val">24</div><div class="wallet-stat-label">Retired</div></div>
+            <div class="wallet-stat"><div class="wallet-stat-val">42.5</div><div class="wallet-stat-label">Total CO₂</div></div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <div class="qa-item"><div class="qa-emoji">🛒</div><div class="qa-label">Buy</div></div>
+          <div class="qa-item"><div class="qa-emoji">🔥</div><div class="qa-label">Retire</div></div>
+          <div class="qa-item"><div class="qa-emoji">📊</div><div class="qa-label">Portfolio</div></div>
+          <div class="qa-item"><div class="qa-emoji">🏆</div><div class="qa-label">Certs</div></div>
+        </div>
+
+        <div class="section-title">Trending Projects</div>
+        <div class="project-mini">
+          <div class="project-mini-img" style="background:#0D2B1A;">🌳</div>
+          <div style="flex:1">
+            <div class="project-mini-name">Kibale Forest, Uganda</div>
+            <div class="project-mini-loc">📍 East Africa · Verra VCS</div>
+          </div>
+          <div class="project-mini-price">$18.50</div>
+        </div>
+        <div class="project-mini">
+          <div class="project-mini-img" style="background:#0A1A2B;">💨</div>
+          <div style="flex:1">
+            <div class="project-mini-name">Rift Valley Wind Farm</div>
+            <div class="project-mini-loc">📍 Kenya · Gold Standard</div>
+          </div>
+          <div class="project-mini-price">$24.00</div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item active"><div class="tab-bg"><div class="tab-emoji">🏠</div></div><div class="tab-label">Home</div></div>
+        <div class="tab-item"><div class="tab-emoji">🛒</div><div class="tab-label">Market</div></div>
+        <div class="tab-item"><div class="tab-emoji">📊</div><div class="tab-label">Portfolio</div></div>
+        <div class="tab-item"><div class="tab-emoji">👤</div><div class="tab-label">Profile</div></div>
+      </div>
+    </div>
+
+    <!-- Phone 2: Marketplace -->
+    <div class="phone animate delay-3">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="market-header">
+          <div class="market-title">Marketplace</div>
+          <div style="color:var(--text-sec);font-size:10px;margin-top:2px;">4 verified projects</div>
+        </div>
+        <div class="search-box">🔍 Search projects, locations...</div>
+        <div class="filter-chips">
+          <div class="chip active">🌍 All</div>
+          <div class="chip">🌳 Forest</div>
+          <div class="chip">💨 Wind</div>
+          <div class="chip">🌊 Blue</div>
+        </div>
+        
+        <div class="project-card">
+          <div class="pc-header">
+            <div class="pc-img" style="background:#0D2B1A;">🌳</div>
+            <div class="pc-meta">
+              <div class="pc-method">Verra VCS</div>
+              <div class="pc-name">Kibale Forest Conservation</div>
+              <div class="pc-loc">📍 Uganda, East Africa</div>
+              <div class="pc-stars">⭐ 4.9 (142)</div>
+            </div>
+          </div>
+          <div style="font-size:9px;color:var(--text-sec);margin-bottom:8px;line-height:1.4;">
+            Protecting 37,000 hectares of tropical rainforest in the Kibale National Park corridor...
+          </div>
+          <div class="pc-footer">
+            <div><div class="pc-price">$18.50</div><div style="font-size:9px;color:var(--text-muted);">per tonne</div></div>
+            <div style="font-size:9px;color:var(--warning);">🔥 Trending</div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="pc-header">
+            <div class="pc-img" style="background:#0A1A2B;">💨</div>
+            <div class="pc-meta">
+              <div class="pc-method" style="color:var(--gold);border-color:rgba(200,169,110,0.4);background:rgba(200,169,110,0.1);">Gold Standard</div>
+              <div class="pc-name">Rift Valley Wind Farm</div>
+              <div class="pc-loc">📍 Kenya, East Africa</div>
+              <div class="pc-stars">⭐ 4.7 (89)</div>
+            </div>
+          </div>
+          <div class="pc-footer">
+            <div><div class="pc-price" style="color:var(--gold);">$24.00</div><div style="font-size:9px;color:var(--text-muted);">per tonne</div></div>
+            <div style="font-size:9px;color:var(--success);">8,750t available</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item"><div class="tab-emoji">🏠</div><div class="tab-label">Home</div></div>
+        <div class="tab-item active"><div class="tab-bg"><div class="tab-emoji">🛒</div></div><div class="tab-label">Market</div></div>
+        <div class="tab-item"><div class="tab-emoji">📊</div><div class="tab-label">Portfolio</div></div>
+        <div class="tab-item"><div class="tab-emoji">👤</div><div class="tab-label">Profile</div></div>
+      </div>
+    </div>
+
+    <!-- Phone 3: Portfolio -->
+    <div class="phone animate delay-4">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--text);padding:8px 0 16px;">Portfolio</div>
+        
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <div style="flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:12px;">
+            <div style="font-size:9px;font-weight:700;color:var(--text-muted);letter-spacing:1px;margin-bottom:4px;">VALUE</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--text);">$488.00</div>
+            <div style="font-size:9px;color:var(--success);">↑ 8.2% this month</div>
+          </div>
+          <div style="flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:12px;">
+            <div style="font-size:9px;font-weight:700;color:var(--text-muted);letter-spacing:1px;margin-bottom:4px;">OFFSET</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--accent);">42.5t</div>
+            <div style="font-size:9px;color:var(--text-muted);">CO₂ equivalent</div>
+          </div>
+        </div>
+
+        <div class="port-tabs">
+          <div class="port-tab active">Held (2)</div>
+          <div class="port-tab">Retired (2)</div>
+        </div>
+
+        <div class="holding-card">
+          <div class="hc-header">
+            <div>
+              <div class="hc-name">Kibale Forest Conservation</div>
+              <div class="hc-token">GM-VCS-4392-001</div>
+              <div class="hc-tonnes">10t</div>
+            </div>
+            <div class="hc-value">
+              <div class="hc-usd">$185.00</div>
+              <div class="hc-gain">↑ 12.1%</div>
+              <div style="font-size:9px;color:var(--text-muted);">$16.50 → $18.50</div>
+            </div>
+          </div>
+          <div class="hc-btns">
+            <div class="btn-retire">🔥 Retire</div>
+            <div class="btn-trade">📈 Trade</div>
+          </div>
+        </div>
+
+        <div class="holding-card">
+          <div class="hc-header">
+            <div>
+              <div class="hc-name">Rift Valley Wind Farm</div>
+              <div class="hc-token">GM-GS-7821-047</div>
+              <div class="hc-tonnes">8t</div>
+            </div>
+            <div class="hc-value">
+              <div class="hc-usd">$192.00</div>
+              <div class="hc-gain">↑ 9.1%</div>
+            </div>
+          </div>
+          <div class="hc-btns">
+            <div class="btn-retire">🔥 Retire</div>
+            <div class="btn-trade">📈 Trade</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item"><div class="tab-emoji">🏠</div><div class="tab-label">Home</div></div>
+        <div class="tab-item"><div class="tab-emoji">🛒</div><div class="tab-label">Market</div></div>
+        <div class="tab-item active"><div class="tab-bg"><div class="tab-emoji">📊</div></div><div class="tab-label">Portfolio</div></div>
+        <div class="tab-item"><div class="tab-emoji">👤</div><div class="tab-label">Profile</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- Features -->
+  <section class="section">
+    <h2 class="section-heading">Built Different</h2>
+    <p class="section-sub">Everything the voluntary carbon market needed but never had.</p>
+    <div class="features-grid">
+      <div class="feature-card animate">
+        <span class="feature-emoji">🔗</span>
+        <h3 class="feature-title">On-Chain Retirement</h3>
+        <p class="feature-desc">Credits are permanently burned by Soroban smart contract. No broker, no middleman, no chance of double-counting. Irreversible by design.</p>
+      </div>
+      <div class="feature-card animate delay-1">
+        <span class="feature-emoji">🏆</span>
+        <h3 class="feature-title">NFT Certificates</h3>
+        <p class="feature-desc">Every retirement mints a tamper-proof NFT certificate on Stellar. Your proof of impact lives on-chain forever, shareable and auditable.</p>
+      </div>
+      <div class="feature-card animate delay-2">
+        <span class="feature-emoji">✅</span>
+        <h3 class="feature-title">Verified Projects Only</h3>
+        <p class="feature-desc">Registry contract whitelist means only Verra VCS and Gold Standard projects can tokenize credits. Quality control built into the protocol.</p>
+      </div>
+      <div class="feature-card animate delay-3">
+        <span class="feature-emoji">💹</span>
+        <h3 class="feature-title">Peer-to-Peer Trading</h3>
+        <p class="feature-desc">Lightweight order book with atomic settlement on Stellar. Fast, cheap, final. No stuck transactions, no partial fills.</p>
+      </div>
+      <div class="feature-card animate">
+        <span class="feature-emoji">📊</span>
+        <h3 class="feature-title">ESG Reporting</h3>
+        <p class="feature-desc">Corporate dashboard with branded PDF reports for Scope 1/2/3 disclosure and compliance. API access for native integrations.</p>
+      </div>
+      <div class="feature-card animate delay-1">
+        <span class="feature-emoji">🌍</span>
+        <h3 class="feature-title">Global Project Access</h3>
+        <p class="feature-desc">Reforestation in Uganda. Wind in Kenya. Blue carbon in Mozambique. Methane capture in Brazil. Real projects, real impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart contracts -->
+  <section class="section">
+    <h2 class="section-heading">Smart Contract Architecture</h2>
+    <p class="section-sub">Four Soroban contracts power every transaction on GreenMark.</p>
+    <div class="contract-grid">
+      <div class="contract-card">
+        <div class="contract-name">CreditToken.rs</div>
+        <p class="contract-desc">Mints credit tokens. Each token = 1 tonne CO₂. Metadata: project ID, vintage, methodology, registry reference. Only whitelisted verifiers can mint.</p>
+      </div>
+      <div class="contract-card">
+        <div class="contract-name">Marketplace.rs</div>
+        <p class="contract-desc">Manages listings, escrow, settlement. Buyer funds move atomically to seller — no partial fills, no stuck transactions.</p>
+      </div>
+      <div class="contract-card" style="border-left-color:var(--warning);">
+        <div class="contract-name" style="color:var(--warning);">Retirement.rs</div>
+        <p class="contract-desc">The heart. Accepts a credit token, burns permanently, records retiring address, timestamp, certificate hash. Emits event for NFT minting. <strong style="color:var(--warning);">Irreversible.</strong></p>
+      </div>
+      <div class="contract-card">
+        <div class="contract-name">Registry.rs</div>
+        <p class="contract-desc">Whitelist of approved verifiers and project developers. Starts centralized, progressively decentralizes as platform matures.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MVP Metrics -->
+  <section class="section">
+    <h2 class="section-heading">MVP Success Metrics</h2>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-val">500</div>
+        <div class="metric-label">Users in 90 days</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">10</div>
+        <div class="metric-label">Projects at launch</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$50K</div>
+        <div class="metric-label">Volume in month one</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">5</div>
+        <div class="metric-label">Corporate pilots pre-launch</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">0</div>
+        <div class="metric-label">Double-retirements (ever)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2 class="cta-title">The Retirement is the Product.</h2>
+    <p class="cta-sub">GreenMark doesn't just make carbon markets accessible — it makes them trustworthy.</p>
+    <a href="#" class="cta-btn">Download the App →</a>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--accent);margin-bottom:8px;">GreenMark</div>
+  Built on <span>Stellar</span> · Powered by <span>Soroban</span> · Verified by <span>Verra & Gold Standard</span><br>
+  <span style="color:var(--text-muted);">© 2025 GreenMark. Tokenized carbon for a verifiable future.</span>
+</footer>
+
+<script>
+  // Generate floating particles
+  const container = document.getElementById('particles');
+  const emojis = ['🍃', '✨', '🌿', '💚', '🌱', '🍀', '🌾'];
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[i % emojis.length];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.top = Math.random() * 100 + 'vh';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.fontSize = (14 + Math.random() * 14) + 'px';
+    container.appendChild(p);
+  }
+
+  // Intersection Observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .contract-card, .metric-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  const style = document.createElement('style');
+  style.textContent = `.feature-card.visible, .contract-card.visible, .metric-card.visible { opacity: 1 !important; transform: translateY(0) !important; }`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
